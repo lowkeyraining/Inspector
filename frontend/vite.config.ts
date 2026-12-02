@@ -7,14 +7,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
-      // /api/... -> http://127.0.0.1:8000/api/... (ส่งต่อไปยัง station app ที่ mount ไว้ที่ /api)
+      // /api/health -> 127.0.0.1:8000/health, /api/stream -> /stream
       '/api': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },
   },
-  test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],

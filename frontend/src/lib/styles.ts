@@ -133,7 +133,9 @@ export const cycleTimeChart = {
 } as const
 
 export const defectEventList = {
-  list: 'space-y-2',
+  // ตรึงความสูงแล้วให้เลื่อนในกรอบ — วันจริงสถานีเดียวมี NG ได้หลายร้อยชิ้น
+  // ถ้าปล่อยไหลยาว หน้าจะสูงเป็นหมื่นพิกเซลและการ์ดข้าง ๆ ถูกดันจนหาไม่เจอ
+  list: 'max-h-80 space-y-2 overflow-y-auto pr-1',
   row: 'flex items-center gap-2 rounded-lg bg-alert-soft px-3 py-2 text-sm',
   badge:
     'shrink-0 rounded-full bg-alert px-2 py-0.5 text-[10px] font-semibold leading-tight text-surface',
@@ -141,7 +143,6 @@ export const defectEventList = {
   confidence: 'shrink-0 font-medium text-alert tabular-nums',
   empty: 'rounded-lg bg-subtle px-3 py-6 text-center text-sm text-ink-muted',
 } as const
-
 export const dashboard = {
   main: 'grid gap-6 p-6 lg:grid-cols-[1fr_260px]',
   content: 'min-w-0 space-y-6',
@@ -161,12 +162,13 @@ export const dashboard = {
   skeletonPanels: 'grid gap-6 lg:grid-cols-[2fr_1fr]',
   skeletonPanelTall: 'h-80 animate-pulse rounded-xl border border-line bg-surface',
 } as const
-
 export const cameraFeed = {
   image: 'w-full bg-subtle object-cover',
   placeholder:
     'flex w-full flex-col items-center justify-center gap-1 bg-subtle text-sm text-ink-muted',
   placeholderHint: 'text-xs',
+  retry:
+    'mt-2 rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink transition-colors hover:border-brand-border',
 } as const
 
 export const cameraTile = {
@@ -177,7 +179,6 @@ export const cameraTile = {
   name: 'text-sm font-medium text-ink group-hover:text-brand',
   location: 'text-xs text-ink-muted',
 } as const
-
 export const cameraPage = {
   header: 'flex items-center gap-4 border-b border-line bg-surface px-6 py-3',
   back: 'rounded-lg px-2 py-1 text-sm text-ink-muted transition-colors hover:bg-subtle hover:text-brand',
@@ -195,11 +196,9 @@ export const cameraPage = {
   panel: 'rounded-xl border border-line bg-surface p-4 shadow-sm',
   panelTitle: 'mb-3 text-sm font-medium text-ink',
 } as const
-
 export const monitor = {
   grid: 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3',
 } as const
-
 export const emptyState = {
   box: 'flex flex-col items-center gap-2 rounded-xl border border-dashed border-brand-border bg-surface px-6 py-14 text-center',
   icon: 'mb-1 size-10 text-brand-border',
@@ -208,7 +207,6 @@ export const emptyState = {
   action:
     'mt-3 rounded-lg bg-brand-soft px-3 py-1.5 text-sm font-medium text-brand transition-colors hover:bg-brand hover:text-surface',
 } as const
-
 export const detectionTable = {
   empty: 'text-sm text-ink-muted',
   table: 'w-full text-left text-sm',
