@@ -1,6 +1,5 @@
+
 import os
-
-
 def _source(value):
     """เลขกล้องให้เป็น int, URL (rtsp://...) ให้เป็น str"""
     return int(value) if value.isdigit() else value

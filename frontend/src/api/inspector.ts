@@ -1,4 +1,4 @@
-// endpoint ของกล้อง — /health และ URL ของ MJPEG stream
+﻿// endpoint ของกล้อง — /health และ URL ของ MJPEG stream
 
 import { apiFetch, apiUrl } from './client'
 import type { Health } from './types'

@@ -1,3 +1,4 @@
+@@ -1,15 +1,11 @@
 import asyncio
 from contextlib import asynccontextmanager
 from datetime import date
@@ -18,23 +19,15 @@ camera = CameraWorker(
     imgsz=config.IMGSZ,
     jpeg_quality=config.JPEG_QUALITY,
 )
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     camera.start()
     yield
     camera.stop()
-
-
 app = FastAPI(title="Inspector API", lifespan=lifespan)
-
-
 @app.get("/health")
 def health():
     return camera.get_status()
-
-
 async def mjpeg_frames():
     while True:
         jpeg = camera.get_jpeg()
@@ -42,8 +35,6 @@ async def mjpeg_frames():
             yield (b"--frame\r\n"
                    b"Content-Type: image/jpeg\r\n\r\n" + jpeg + b"\r\n")
         await asyncio.sleep(0.03)
-
-
 @app.get("/stream")
 async def stream():
     return StreamingResponse(
@@ -62,7 +53,6 @@ def dashboard(
     db: Session = Depends(get_db),
 ):
     """สรุปทุกการ์ดของหน้า Dashboard ในวันเดียว
-
     วันที่ไม่มีข้อมูลไม่ถือว่าผิดพลาด — คืนค่าศูนย์/ลิสต์ว่าง
     แล้วให้หน้าจอขึ้นสถานะรอข้อมูลเอง
     """

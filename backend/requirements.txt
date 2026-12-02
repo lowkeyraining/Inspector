@@ -1,4 +1,4 @@
-fastapi
+@@ -2,11 +2,3 @@ fastapi
 uvicorn[standard]
 opencv-python
 ultralytics

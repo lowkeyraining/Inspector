@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import { getStreamUrl } from '../api/inspector'
 import type { CameraConfig } from '../lib/cameras'
 import { cameraFeed as s } from '../lib/styles'
-
 type Props = {
   camera: CameraConfig
   /** ความสูง/สัดส่วนของกรอบภาพ ต่างกันระหว่างกล้องย่อยกับหน้าขยาย */
@@ -65,6 +64,3 @@ export default function CameraFeed({ camera, className }: Props) {
       alt={`ภาพสดจาก${camera.name}`}
       className={`${s.image} ${className ?? ''}`}
       onError={() => setFailedId(camera.id)}
-    />
-  )
-}

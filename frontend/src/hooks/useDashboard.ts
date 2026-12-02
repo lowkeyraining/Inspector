@@ -28,8 +28,3 @@ export function useDashboard(date: Date) {
     placeholderData: keepPreviousData,
   })
 }
-
-/** การ์ดใช้เช็คว่าควรขึ้นสถานะรอข้อมูลหรือยัง */
-export function hasDashboardData(summary: DashboardSummary | undefined): boolean {
-  return Boolean(summary && summary.stations.length > 0)
-}

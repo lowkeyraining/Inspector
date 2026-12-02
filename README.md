@@ -1,11 +1,8 @@
 # Inspector
-
 ระบบติดตามกระบวนการผลิตแบบเรียลไทม์ด้วยหลักการคอมพิวเตอร์วิทัศน์
 A Real-Time Production Process Monitoring System Using Computer Vision
-
 กล้องจับภาพสายการผลิต → YOLO ตรวจจับชิ้นงาน → backend ส่งภาพและผลตรวจออกเป็น API
 → frontend แสดงภาพสด สถิติ และภาพรวมอัตราของเสียของแต่ละสถานี
-
 ## โครงสร้างโปรเจกต์
 
 ```
@@ -16,7 +13,6 @@ backend/            FastAPI + OpenCV + ultralytics (YOLO) + PostgreSQL (Docker) 
   app/db/           engine + session (session.py), คลาสแม่ของตาราง (base.py), models/
   alembic/          migration ของสคีมา (versions/)
   tools/            สคริปต์รันมือ แยกจากแอป ไม่ใช่ unit test (ดูหัวไฟล์แต่ละตัว)
-
 frontend/           React 19 + TypeScript + Vite + Tailwind 4 + TanStack Query + Recharts
   src/api/          ตัวกลางเรียก backend และชนิดข้อมูล
   src/hooks/        useHealth, useFpsHistory, useDashboard
@@ -24,15 +20,12 @@ frontend/           React 19 + TypeScript + Vite + Tailwind 4 + TanStack Query +
   src/pages/        6 หน้าตาม nav bar + หน้า Camera แบบขยาย
   src/lib/          styles.ts (className ทุกตัว), theme.ts (สีให้กราฟ), ค่าตั้งอื่น ๆ
   src/__tests__/    vitest + @testing-library/react
-
 docs/               เอกสาร
   progress.md       สถานะงาน ทำแล้ว/รอทำต่อ
   milestones.md     M1–M8 และลำดับการทำ
   prototype/        ภาพออกแบบหน้าจอ 20 หน้า (ดู prototype/README.md เป็นสารบัญ)
   prompts/          พรอมต์ที่ใช้สั่งงานแต่ละรอบ (backend-context.md = พรอมต์ร่วมฝั่ง backend)
-
 data/               ภาพ snapshot และไฟล์ข้อมูลที่โตเรื่อย ๆ (ไม่เข้า Git)
-
 docker-compose.yml  Postgres สำหรับ dev
 alembic.ini         ตั้งค่า Alembic (DSN อ่านจาก env ไม่เก็บในไฟล์นี้)
 ```
@@ -64,11 +57,8 @@ Docker Desktop → Settings → Resources → Advanced → Disk image location �
 pip install -r backend\requirements.txt
 uvicorn backend.app.main:app --reload
 ```
-
 ขึ้นที่ `http://127.0.0.1:8000` — ตรวจว่าทำงานด้วย `/health` และดูภาพสดที่ `/stream`
-
 ค่าตั้งผ่าน environment variable (ดูค่าเริ่มต้นใน `backend/app/config.py`):
-
 | ตัวแปร | ค่าเริ่มต้น | ความหมาย |
 | --- | --- | --- |
 | `CAMERA_SOURCE` | `1` | เลขกล้อง USB หรือ URL `rtsp://...` |
@@ -87,21 +77,16 @@ cd frontend
 npm install
 npm run dev
 ```
-
 ค่าเริ่มต้นยิง API ผ่าน proxy ของ vite ที่ `/api` → `http://127.0.0.1:8000`
 (ดู `vite.config.ts`) ถ้าจะชี้ไป backend ตรง ๆ ให้ตั้ง `VITE_API_URL` ใน `frontend/.env`
 ตามตัวอย่างใน `.env.example`
-
 ## คำสั่งตรวจก่อนส่งงาน (frontend)
-
 ```powershell
 npx tsc -b      # ชนิดข้อมูล
 npm run lint    # oxlint
 npm test        # vitest
 ```
-
 ## กฎการเขียนโค้ดในโปรเจกต์นี้
-
 1. `className` ทุกตัวอยู่ใน `src/lib/styles.ts` ไฟล์ `.tsx` เหลือแต่ logic กับโครง JSX
 2. ห้ามเขียน hex สีนอก `src/index.css` — ใช้ token ใน `@theme` เท่านั้น
 3. สีที่ส่งให้ Recharts เรียกผ่าน `chartColors` ใน `src/lib/theme.ts`
